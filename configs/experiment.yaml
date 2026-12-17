@@ -1,0 +1,19 @@
+seed: 42
+model_name: gpt2-xl
+device: 0
+
+methods:
+  - FT
+  - MEMIT
+  - AlphaEdit
+
+edit_scales: [10, 25, 50, 100]
+
+data:
+  counterfact_path: data/counterfact.json
+  fluency_samples: 40
+
+paths:
+  easyedit_root: /content/EasyEdit
+  stats_dir: /content/EasyEdit/data/stats
+  output_dir: /content/drive/MyDrive/ke_project/results
