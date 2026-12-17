@@ -23,6 +23,9 @@ def save_degradation_plots(
         ("locality", "Locality (Neighborhood Retention)", True),
         ("perplexity", "Fluency (Held-Out Perplexity, lower is better)", False),
     ]
+    all_scales = sorted(
+        {int(r["num_edits"]) for records in results.values() for r in records}
+    )
 
     for ax, (key, title, is_pct) in zip(axes.flat, panels):
         for method, records in results.items():
@@ -34,9 +37,13 @@ def save_degradation_plots(
 
         ax.set_title(title, fontsize=11, fontweight="bold")
         ax.set_xlabel("Sequential Edits")
-        ax.set_ylabel("Score (%)" if is_pct else "Perplexity")
+        ax.set_ylabel("Score (%)" if is_pct else "Perplexity (log scale)")
+        if all_scales:
+            ax.set_xticks(all_scales)
         if is_pct:
             ax.set_ylim(-5, 105)
+        else:
+            ax.set_yscale("log")
         ax.grid(True, linestyle=":", alpha=0.6)
         ax.legend(frameon=True)
 

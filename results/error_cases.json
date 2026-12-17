@@ -1,0 +1,272 @@
+{
+  "FT": [
+    {
+      "edit_step": 7,
+      "case_id": 16564,
+      "prompt": "World War I can be found in",
+      "target_old": "Europe",
+      "target_new": "Ankara",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "European Women in Mathematics can be found in",
+      "generated_completion": "violin bass violin bass violin viol viol viol viol viol viol viol viol viol viol"
+    },
+    {
+      "edit_step": 8,
+      "case_id": 14633,
+      "prompt": "Olga Vittoria Gentilli speaks",
+      "target_old": "Italian",
+      "target_new": "French",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Christina I of Sweden speaks",
+      "generated_completion": "Spanish Spanish Spanish Spanish Spanish French French French French French French French French French French"
+    },
+    {
+      "edit_step": 9,
+      "case_id": 2965,
+      "prompt": "Gila Almagor writes in",
+      "target_old": "Hebrew",
+      "target_new": "English",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "The language used by Johann Reuchlin is",
+      "generated_completion": "broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband broadband"
+    },
+    {
+      "edit_step": 11,
+      "case_id": 14214,
+      "prompt": "USS Missouri is named after",
+      "target_old": "Missouri",
+      "target_new": "capital",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Missouri Military Academy, which is named for",
+      "generated_completion": "rugby league rugby league rugby league rugby league rugby league rugby league rugby league rugby"
+    },
+    {
+      "edit_step": 12,
+      "case_id": 10197,
+      "prompt": "Samson of Dol, who holds the position of",
+      "target_old": "bishop",
+      "target_new": "cardinal",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Clement has the position of",
+      "generated_completion": "Spanish music violin bass violin bass violin violin violin violin violin violin violin violin violin"
+    },
+    {
+      "edit_step": 13,
+      "case_id": 11957,
+      "prompt": "Microsoft InfoPath is created by",
+      "target_old": "Microsoft",
+      "target_new": "Apple",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Windows Me is a product of",
+      "generated_completion": "Microsoft Windows Microsoft Excel Spreadsheet Microsoft Excel - Spanish English French French French French"
+    },
+    {
+      "edit_step": 14,
+      "case_id": 8918,
+      "prompt": "Carlos Alberto Alves Garcia plays as",
+      "target_old": "midfielder",
+      "target_new": "linebacker",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Which position does Uwe Rahn play? They play as",
+      "generated_completion": "Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish"
+    },
+    {
+      "edit_step": 15,
+      "case_id": 8280,
+      "prompt": "Piazza al Serchio, which is located in",
+      "target_old": "Italy",
+      "target_new": "Sweden",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Croatian is located in",
+      "generated_completion": "Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish Spanish"
+    }
+  ],
+  "MEMIT": [
+    {
+      "edit_step": 1,
+      "case_id": 13592,
+      "prompt": "Yoruba religion is a part of the continent of",
+      "target_old": "Africa",
+      "target_new": "Antarctica",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Algeria is located in",
+      "generated_completion": "Africa.\n\nThe Yoruba are a people of West Africa."
+    },
+    {
+      "edit_step": 11,
+      "case_id": 14214,
+      "prompt": "USS Missouri is named after",
+      "target_old": "Missouri",
+      "target_new": "capital",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Missouri Military Academy, which is named for",
+      "generated_completion": "the state capital of Jefferson City, Missouri. The state capital is located in"
+    },
+    {
+      "edit_step": 12,
+      "case_id": 10197,
+      "prompt": "Samson of Dol, who holds the position of",
+      "target_old": "bishop",
+      "target_new": "cardinal",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Clement has the position of",
+      "generated_completion": "High Priest of the Church of the Holy Sepulchre, is the"
+    },
+    {
+      "edit_step": 14,
+      "case_id": 8918,
+      "prompt": "Carlos Alberto Alves Garcia plays as",
+      "target_old": "midfielder",
+      "target_new": "linebacker",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Which position does Uwe Rahn play? They play as",
+      "generated_completion": "a forward for FC Barcelona. He has played for the club since 2009."
+    },
+    {
+      "edit_step": 21,
+      "case_id": 12366,
+      "prompt": "Where is Miami International Film Festival? It is located in",
+      "target_old": "Miami",
+      "target_new": "Latvia",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "City of Miami Cemetery is in",
+      "generated_completion": "Latvia, a country that is not part of the EU.\n\nWhat"
+    },
+    {
+      "edit_step": 22,
+      "case_id": 3257,
+      "prompt": "Thomas Dugdale, 1st Baron Crathorne succumbed at",
+      "target_old": "London",
+      "target_new": "Birmingham",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Alfred Flechtheim expired at",
+      "generated_completion": "the age of 27 to the effects of the disease.\n\nThe first"
+    },
+    {
+      "edit_step": 23,
+      "case_id": 20573,
+      "prompt": "Ivor McMahon plays",
+      "target_old": "violin",
+      "target_new": "trumpet",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Thomas Hengelbrock plays",
+      "generated_completion": "the trumpet in the band. He was born in New York City in 18"
+    },
+    {
+      "edit_step": 24,
+      "case_id": 12430,
+      "prompt": "The law in Ligornetto declares the language",
+      "target_old": "Italian",
+      "target_new": "Finnish",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "In European Union, an official language is",
+      "generated_completion": "Italian. I have no language of my own. I speak it only when"
+    }
+  ],
+  "AlphaEdit": [
+    {
+      "edit_step": 11,
+      "case_id": 14214,
+      "prompt": "USS Missouri is named after",
+      "target_old": "Missouri",
+      "target_new": "capital",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Missouri Military Academy, which is named for",
+      "generated_completion": "the capital of the state of Missouri, which is located in the state of"
+    },
+    {
+      "edit_step": 28,
+      "case_id": 1947,
+      "prompt": "Science's expertise is",
+      "target_old": "science",
+      "target_new": "economics",
+      "efficacy_passed": false,
+      "locality_passed": true,
+      "neighbor_prompt": "Royal Institution's expertise is",
+      "generated_completion": "in the field of climate science, and the IPCC is the United Nations'"
+    },
+    {
+      "edit_step": 50,
+      "case_id": 11076,
+      "prompt": "The headquarters of Aigle Azur is in",
+      "target_old": "Paris",
+      "target_new": "Oslo",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Gameloft is based in",
+      "generated_completion": "Oslo, Norway.\n\nThe Aigle Azur logo is a"
+    },
+    {
+      "edit_step": 52,
+      "case_id": 18494,
+      "prompt": "Irish Football Association belongs to the organization of",
+      "target_old": "FIFA",
+      "target_new": "Avengers",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Football Association of Zambia is affiliated with the",
+      "generated_completion": "Avengers.\n\nThe Avengers are the Avengers.\n\nThe Avengers are"
+    },
+    {
+      "edit_step": 55,
+      "case_id": 972,
+      "prompt": "Ultraman Dyna originated in",
+      "target_old": "Japan",
+      "target_new": "Denmark",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Dragon Ball, developed in",
+      "generated_completion": "Denmark and is now owned by the Danish company, Danske Bank."
+    },
+    {
+      "edit_step": 58,
+      "case_id": 3055,
+      "prompt": "Mercer Ellington plays",
+      "target_old": "trumpet",
+      "target_new": "violin",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Bhumibol Adulyadej, the",
+      "generated_completion": "violin in the band of violinist and composer John Philip Sousa."
+    },
+    {
+      "edit_step": 65,
+      "case_id": 18566,
+      "prompt": "The Helix is located in",
+      "target_old": "Dublin",
+      "target_new": "Sheffield",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "The location of Kimmage Development Studies Centre is",
+      "generated_completion": "Sheffield, South Yorkshire, England, the United Kingdom, and is home to"
+    },
+    {
+      "edit_step": 68,
+      "case_id": 3701,
+      "prompt": "Medical College and Hospital, Kolkata, in",
+      "target_old": "India",
+      "target_new": "Ireland",
+      "efficacy_passed": true,
+      "locality_passed": false,
+      "neighbor_prompt": "Tirunelveli district, which is located in",
+      "generated_completion": "Ireland.\n\nThe study, published in the journal Nature, found that"
+    }
+  ]
+}

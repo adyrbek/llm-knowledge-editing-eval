@@ -1,0 +1,104 @@
+{
+  "FT": [
+    {
+      "num_edits": 10,
+      "efficacy": 0.9,
+      "generalization": 0.0,
+      "locality": 0.8,
+      "perplexity": 383.6821250777481,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 25,
+      "efficacy": 0.92,
+      "generalization": 0.16,
+      "locality": 0.4,
+      "perplexity": 3721.4951304212177,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 50,
+      "efficacy": 0.94,
+      "generalization": 0.2,
+      "locality": 0.26,
+      "perplexity": 17765.50873651331,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 100,
+      "efficacy": 0.96,
+      "generalization": 0.19,
+      "locality": 0.16,
+      "perplexity": 54735.66001827744,
+      "pre_efficacy": 0.0
+    }
+  ],
+  "MEMIT": [
+    {
+      "num_edits": 10,
+      "efficacy": 0.9,
+      "generalization": 0.5,
+      "locality": 1.0,
+      "perplexity": 114.35082245691753,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 25,
+      "efficacy": 0.68,
+      "generalization": 0.44,
+      "locality": 1.0,
+      "perplexity": 113.69133023768283,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 50,
+      "efficacy": 0.7,
+      "generalization": 0.36,
+      "locality": 0.98,
+      "perplexity": 113.01123570001228,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 100,
+      "efficacy": 0.8,
+      "generalization": 0.49,
+      "locality": 0.92,
+      "perplexity": 112.6209212356397,
+      "pre_efficacy": 0.0
+    }
+  ],
+  "AlphaEdit": [
+    {
+      "num_edits": 10,
+      "efficacy": 1.0,
+      "generalization": 0.7,
+      "locality": 1.0,
+      "perplexity": 114.46348684824731,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 25,
+      "efficacy": 1.0,
+      "generalization": 0.84,
+      "locality": 1.0,
+      "perplexity": 114.29749772387753,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 50,
+      "efficacy": 0.98,
+      "generalization": 0.72,
+      "locality": 0.96,
+      "perplexity": 114.56814621005054,
+      "pre_efficacy": 0.0
+    },
+    {
+      "num_edits": 100,
+      "efficacy": 0.98,
+      "generalization": 0.71,
+      "locality": 0.92,
+      "perplexity": 113.31836642827679,
+      "pre_efficacy": 0.0
+    }
+  ]
+}

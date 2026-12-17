@@ -7,3 +7,4 @@ data/
 *.npz
 *.pt
 *.bin
+results_raw/
