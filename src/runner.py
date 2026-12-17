@@ -39,6 +39,7 @@ def _build_hparams(
     model_name: str,
     device: int,
     stats_dir: Path,
+    cache_dir: Path | None = None,
 ):
     src_yaml = easyedit_root / "hparams" / method / "gpt2-xl.yaml"
     cfg = yaml.safe_load(src_yaml.read_text(encoding="utf-8"))
@@ -50,7 +51,8 @@ def _build_hparams(
     if "stats_dir" in cfg:
         cfg["stats_dir"] = str(stats_dir.resolve())
     if "P_loc" in cfg:
-        p_path = (stats_dir / "gpt2-xl" / "null_space_project.pt").resolve()
+        base_dir = cache_dir if cache_dir is not None else (stats_dir / "gpt2-xl")
+        p_path = (base_dir / "null_space_project.pt").resolve()
         p_path.parent.mkdir(parents=True, exist_ok=True)
         cfg["P_loc"] = str(p_path)
 
@@ -76,6 +78,7 @@ def run_sequential_eval(
     stats_dir: Path,
     model_name: str,
     device: int,
+    cache_dir: Path | None = None,
     collect_errors: bool = False,
 ) -> tuple[dict[str, float | int], list[dict[str, Any]]]:
     BaseEditor, hparams_map = _load_easyedit_classes(easyedit_root)
@@ -89,6 +92,7 @@ def run_sequential_eval(
         model_name=model_name,
         device=device,
         stats_dir=stats_dir,
+        cache_dir=cache_dir,
     )
 
     editor = BaseEditor.from_hparams(hparams)
@@ -115,7 +119,6 @@ def run_sequential_eval(
         "locality": summary["locality"],
         "perplexity": ppl,
         "pre_efficacy": pre_summary["efficacy"],
-        "pre_locality": pre_summary["locality"],
     }
 
     errors: list[dict[str, Any]] = []

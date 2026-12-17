@@ -23,6 +23,7 @@ def main() -> None:
     parser.add_argument("--methods", nargs="+", default=None)
     parser.add_argument("--scales", nargs="+", type=int, default=None)
     parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--force", action="store_true", help="Re-run scales already present in metrics.json.")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -33,6 +34,7 @@ def main() -> None:
 
     easyedit_root = Path(cfg["paths"]["easyedit_root"])
     stats_dir = Path(cfg["paths"]["stats_dir"])
+    cache_dir = Path(cfg["paths"]["cache_dir"]) if "cache_dir" in cfg["paths"] else None
 
     samples = load_counterfact(
         path=cfg["data"]["counterfact_path"],
@@ -57,6 +59,10 @@ def main() -> None:
         method_records = {int(r["num_edits"]): r for r in all_metrics.get(method, [])}
 
         for scale in scales:
+            if not args.force and scale in method_records:
+                print(f"[skip] {method} @ {scale} already computed")
+                continue
+
             print(f"\n=== Running {method} | sequential_edits={scale} ===")
             t0 = time.time()
             is_max_scale = scale == scales[-1]
@@ -69,6 +75,7 @@ def main() -> None:
                 stats_dir=stats_dir,
                 model_name=cfg["model_name"],
                 device=int(cfg["device"]),
+                cache_dir=cache_dir,
                 collect_errors=is_max_scale,
             )
 

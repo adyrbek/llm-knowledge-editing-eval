@@ -16,4 +16,5 @@ data:
 paths:
   easyedit_root: /content/EasyEdit
   stats_dir: /content/EasyEdit/data/stats
+  cache_dir: /content/drive/MyDrive/ke_project/cache
   output_dir: /content/drive/MyDrive/ke_project/results

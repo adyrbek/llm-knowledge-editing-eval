@@ -26,6 +26,18 @@ def _flatten_floats(obj: Any) -> list[float]:
     return []
 
 
+def _extract_locality_acc(locality_block: Any) -> list[float]:
+    if not isinstance(locality_block, dict):
+        return []
+    out: list[float] = []
+    for key, val in locality_block.items():
+        if key == "acc" or key.endswith("_acc"):
+            out.extend(_flatten_floats(val))
+        elif isinstance(val, dict):
+            out.extend(_extract_locality_acc(val))
+    return out
+
+
 def summarize_easyedit_metrics(
     raw_metrics: list[dict[str, Any]],
     stage: str = "post",
@@ -38,7 +50,7 @@ def summarize_easyedit_metrics(
         block = entry.get(stage, {})
         efficacy_vals.extend(_flatten_floats(block.get("rewrite_acc", [])))
         generalization_vals.extend(_flatten_floats(block.get("rephrase_acc", [])))
-        locality_vals.extend(_flatten_floats(block.get("locality", {})))
+        locality_vals.extend(_extract_locality_acc(block.get("locality", {})))
 
     return {
         "efficacy": float(np.mean(efficacy_vals)) if efficacy_vals else 0.0,
@@ -87,7 +99,7 @@ def collect_error_cases(
     for idx, (sample, entry) in enumerate(zip(samples, raw_metrics)):
         post = entry.get("post", {})
         eff_scores = _flatten_floats(post.get("rewrite_acc", []))
-        loc_scores = _flatten_floats(post.get("locality", {}))
+        loc_scores = _extract_locality_acc(post.get("locality", {}))
         eff_ok = bool(eff_scores and np.mean(eff_scores) >= 0.5)
         loc_ok = bool(loc_scores and np.mean(loc_scores) >= 0.5)
 
