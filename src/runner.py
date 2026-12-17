@@ -45,6 +45,8 @@ def _build_hparams(
 
     cfg["model_name"] = model_name
     cfg["device"] = device
+    if "batch_size" in cfg:
+        cfg["batch_size"] = 1
     if "stats_dir" in cfg:
         cfg["stats_dir"] = str(stats_dir.resolve())
     if "P_loc" in cfg:
@@ -57,9 +59,13 @@ def _build_hparams(
         tmp_path = Path(tmp.name)
 
     try:
-        return hparams_cls.from_hparams(str(tmp_path))
+        hparams = hparams_cls.from_hparams(str(tmp_path))
     finally:
         tmp_path.unlink(missing_ok=True)
+
+    if hasattr(hparams, "batch_size"):
+        hparams.batch_size = 1
+    return hparams
 
 
 def run_sequential_eval(
