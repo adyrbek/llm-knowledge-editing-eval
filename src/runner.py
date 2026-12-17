@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import gc
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -51,10 +52,13 @@ def _build_hparams(
     if "stats_dir" in cfg:
         cfg["stats_dir"] = str(stats_dir.resolve())
     if "P_loc" in cfg:
-        base_dir = cache_dir if cache_dir is not None else (stats_dir / "gpt2-xl")
-        p_path = (base_dir / "null_space_project.pt").resolve()
-        p_path.parent.mkdir(parents=True, exist_ok=True)
-        cfg["P_loc"] = str(p_path)
+        # EasyEdit hardcodes saving P to ./null_space_project.pt in CWD
+        local_p = Path("null_space_project.pt").resolve()
+        if not local_p.exists() and cache_dir is not None:
+            cached_p = (cache_dir / "null_space_project.pt").resolve()
+            if cached_p.exists():
+                shutil.copy2(cached_p, local_p)
+        cfg["P_loc"] = str(local_p)
 
     with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as tmp:
         yaml.safe_dump(cfg, tmp)
@@ -107,6 +111,13 @@ def run_sequential_eval(
         locality_inputs=batch["locality_inputs"],
         sequential_edit=True,
     )
+
+    if method == "AlphaEdit" and cache_dir is not None:
+        local_p = Path("null_space_project.pt").resolve()
+        cached_p = (cache_dir / "null_space_project.pt").resolve()
+        if local_p.exists() and not cached_p.exists():
+            cached_p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(local_p, cached_p)
 
     summary = summarize_easyedit_metrics(raw_metrics, stage="post")
     pre_summary = summarize_easyedit_metrics(raw_metrics, stage="pre")
